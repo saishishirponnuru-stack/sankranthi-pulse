@@ -1,0 +1,7 @@
+# Verified live examples · not a five-state suite
+
+These are unedited single-state Gemini bundles for the 37-record edition. The suite completed [Andhra Pradesh](andhra-pradesh/brief.md) and [Telangana](telangana/brief.md) before Google reported a daily quota limit on Tamil Nadu. They are not offline substitutes or a combined five-state result. The original Kerala run used the 31-record edition and is deliberately not counted here.
+
+**Content review:** the state, dimension, current label and citation sets passed deterministic validation. The AP business brief correctly identifies the November rice controls. A ceiling does not establish stable January prices or trader margins. In AP culture, the model's specific reference to village kite flying goes beyond the packaged AP summary; the supported claim is village celebration. The Telangana agriculture brief is grounded in growers' reports of delayed paddy purchasing; one cannot infer statewide or future protest. Treat model phrases about guaranteed support prices, incident-free kite celebrations or predictable demand as suggestions or hypotheses, not evidence. Prefer the dated source notes for factual decisions.
+
+To inspect a saved result without another API call: `python main.py --verify examples/live/andhra-pradesh` or open **Analysis studio → Saved live state → Open verified live example**. For a fresh suite, use the README's live commands.

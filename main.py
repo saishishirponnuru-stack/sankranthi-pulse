@@ -1,6 +1,7 @@
 import argparse
 import sys
 from pathlib import Path
+from tempfile import mkdtemp
 
 from pydantic import ValidationError
 
@@ -21,13 +22,28 @@ def main() -> int:
     scope.add_argument("--all", action="store_true")
     scope.add_argument("--state", choices=STATES)
     parser.add_argument("--output", type=Path, default=Path("reports"))
+    parser.add_argument(
+        "--resume",
+        type=Path,
+        metavar="CHECKPOINT_DIR",
+        help="Reuse validated live state bundles from this run",
+    )
     args = parser.parse_args()
+    if args.resume and not args.live:
+        parser.error("--resume requires --live")
     try:
         if args.verify:
             report = verify(Path(args.verify))
             print(f"Verified {report.mode}: {len(report.assessments)} assessments")
         else:
-            report = generate([args.state] if args.state else STATES, args.live)
+            checkpoints = None
+            if args.live:
+                if args.resume and not args.resume.is_dir():
+                    parser.error("Checkpoint directory not found")
+                args.output.mkdir(parents=True, exist_ok=True)
+                checkpoints = args.resume or Path(mkdtemp(prefix="state-work-", dir=args.output))
+                print(f"State checkpoints (not a completed suite): {checkpoints}", flush=True)
+            report = generate([args.state] if args.state else STATES, args.live, checkpoints)
             print(
                 f"{report.mode} | {len(report.assessments)} assessments | {publish(report, args.output)}"
             )

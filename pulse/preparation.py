@@ -16,9 +16,9 @@ BRIEFS = {
         "One public celebration does not measure participation elsewhere.",
     ),
     ("Andhra Pradesh", "Business"): Brief(
-        "If hometown travel repeats, outward and return journeys may need different schedules.",
-        "Use confirmed return bookings to release extra capacity.",
-        "Prior highway congestion cannot establish next season’s traffic.",
+        "If a retailer replenishes rice before January 31, check the applicable stock limit and price ceiling before placing the order.",
+        "Match order sizes to both legal inventory limits and confirmed local orders.",
+        "Earlier festive traffic does not establish grocery demand or imply room to raise rice prices.",
     ),
     ("Andhra Pradesh", "Agriculture"): Brief(
         "If local procurement changes following weather damage, dispatch timing may need revision.",

@@ -1,0 +1,190 @@
+{
+  "assessments": [
+    {
+      "state": "Telangana",
+      "dimension": "Culture",
+      "sentiment": "INSUFFICIENT_EVIDENCE",
+      "rationale": "Official state notifications confirm public holiday dates for Bhogi on 14 January and Sankranti on 15 January 2027, but current operational data regarding public sentiment and participation remain unavailable.",
+      "outlook": "If municipal authorities actively enforce public safety measures against hazardous kite string prior to the holiday, then community celebrations in mid-January 2027 can proceed without major safety incidents.",
+      "opportunity": "Promote regional culinary heritage and safe kite-flying events during the scheduled public holidays.",
+      "risk": "Public safety hazards arising from unmonitored use of dangerous kite string during peak festivities.",
+      "preparation": "Issue safety advisories and establish municipal oversight for festival gatherings ahead of mid-January.",
+      "limitation": "Holiday schedules establish calendar dates but do not indicate actual public engagement or sentiment.",
+      "refs": [
+        "E08",
+        "E09",
+        "E36"
+      ]
+    },
+    {
+      "state": "Telangana",
+      "dimension": "Business",
+      "sentiment": "INSUFFICIENT_EVIDENCE",
+      "rationale": "Available records for retail markets and transport operations are drawn entirely from historical festival cycles, leaving current business performance unmeasured.",
+      "outlook": "If state transit authorities coordinate fleet deployments and enforce private transport fare ceilings, then seasonal travel commerce for Sankranti in January 2027 will manage high passenger volumes effectively.",
+      "opportunity": "Leverage predictable holiday travel demand to optimize public transit scheduling and seasonal retail stocking.",
+      "risk": "Overcharging by private transport operators leading to regulatory interventions and reduced commuter trust.",
+      "preparation": "Finalize special transit routes and publish transparent bus fare guidelines well before peak festival travel days.",
+      "limitation": "Past commercial trends and transport measures do not guarantee January 2027 market outcomes.",
+      "refs": [
+        "E10",
+        "E11",
+        "E12"
+      ]
+    },
+    {
+      "state": "Telangana",
+      "dimension": "Agriculture",
+      "sentiment": "NEGATIVE",
+      "rationale": "Current reports from late November 2026 cite delays at paddy procurement centers, exposing farmers to price reductions by private traders.",
+      "outlook": "If state procurement centers resolve operational bottlenecks and accelerate grain purchasing by early January 2027, then farmer discontent and distress sales will diminish.",
+      "opportunity": "Strengthen government procurement center operations to guarantee minimum support prices for harvest yields.",
+      "risk": "Continued purchasing delays may drive widespread distress sales and trigger rural agricultural protests.",
+      "preparation": "Deploy additional staff and resources to regional procurement centers to clear paddy backlogs.",
+      "limitation": "Localized procurement reports provide qualitative snapshots rather than statewide statistical data.",
+      "refs": [
+        "E13",
+        "E14"
+      ]
+    }
+  ],
+  "schema_version": "2",
+  "prompt_version": "regional-brief-v2",
+  "season": "January 2027",
+  "as_of": "2026-12-04",
+  "run_id": "448085815d0d46dda5db14b7ea0b6c64",
+  "started": "2026-12-04T18:04:29.326899Z",
+  "finished": "2026-12-04T18:05:07.068492Z",
+  "mode": "LIVE_GEMINI",
+  "model": "gemini-3.6-flash",
+  "states": [
+    "Telangana"
+  ],
+  "evidence_digest": "f063c6bd08572f0a169de427ff4113e624a225230c248b42cb7d40311810860c",
+  "evidence": [
+    {
+      "id": "E08",
+      "state": "Telangana",
+      "dimension": "Culture",
+      "title": "Watch: Sankranti Kites Fill Hyderabad Skies, But Deadly Manja Raises Alarm",
+      "publisher": "telanganatoday.com",
+      "url": "https://telanganatoday.com/watch-sankranti-kites-fill-hyderabad-skies-but-deadly-manja-raises-alarm",
+      "published": "2026-01-06",
+      "retrieved": "2026-12-04",
+      "period": "Historical",
+      "signal": "Context",
+      "topic": "Kites",
+      "summary": "Hyderabad kite flying was accompanied by concerns over hazardous string.",
+      "limitation": "Prior-period observation; not a January 2027 forecast."
+    },
+    {
+      "id": "E09",
+      "state": "Telangana",
+      "dimension": "Culture",
+      "title": "This Sankranti, women cook up a feast of authentic flavours at Hyderabad’s Parade Grounds",
+      "publisher": "telanganatoday.com",
+      "url": "https://telanganatoday.com/this-sankranti-women-cook-up-a-feast-of-authentic-flavours-at-hyderabads-parade-grounds",
+      "published": "2025-01-13",
+      "retrieved": "2026-12-04",
+      "period": "Historical",
+      "signal": "Context",
+      "topic": "Food",
+      "summary": "Women prepared regional foods at the Hyderabad Parade Grounds during the 2025 celebrations.",
+      "limitation": "Prior-period observation; not a January 2027 forecast."
+    },
+    {
+      "id": "E10",
+      "state": "Telangana",
+      "dimension": "Business",
+      "title": "Kite markets in Hyderabad bustle with activity ahead of Sankranti",
+      "publisher": "telanganatoday.com",
+      "url": "https://telanganatoday.com/kite-markets-in-hyderabad-bustle-with-activity-ahead-of-sankranti",
+      "published": "2026-01-06",
+      "retrieved": "2026-12-04",
+      "period": "Historical",
+      "signal": "Context",
+      "topic": "Kite retail",
+      "summary": "Hyderabad kite markets saw pre-festival activity in January 2026.",
+      "limitation": "Prior-period observation; not a January 2027 forecast."
+    },
+    {
+      "id": "E11",
+      "state": "Telangana",
+      "dimension": "Business",
+      "title": "TGSRTC deploys over 1,000 special buses for Sankranti return traffic",
+      "publisher": "telanganatoday.com",
+      "url": "https://telanganatoday.com/tgsrtc-deploys-over-1000-special-buses-for-sankranti-return-traffic",
+      "published": "2026-01-16",
+      "retrieved": "2026-12-04",
+      "period": "Historical",
+      "signal": "Context",
+      "topic": "Transport",
+      "summary": "The state operator deployed extra buses for return journeys after the 2026 festival.",
+      "limitation": "Prior-period observation; not a January 2027 forecast."
+    },
+    {
+      "id": "E12",
+      "state": "Telangana",
+      "dimension": "Business",
+      "title": "RTA cracks down on private buses over exorbitant Sankranti fares",
+      "publisher": "telanganatoday.com",
+      "url": "https://telanganatoday.com/rta-cracks-down-private-buses-exorbitant-fares-sankranti",
+      "published": "2026-01-09",
+      "retrieved": "2026-12-04",
+      "period": "Historical",
+      "signal": "Context",
+      "topic": "Transport",
+      "summary": "Transport authorities acted on unusually high private bus fares before the festival.",
+      "limitation": "Prior-period observation; not a January 2027 forecast."
+    },
+    {
+      "id": "E13",
+      "state": "Telangana",
+      "dimension": "Agriculture",
+      "title": "Telangana paddy procurement delays leave farmers at mercy of traders as prices fall",
+      "publisher": "telanganatoday.com",
+      "url": "https://telanganatoday.com/procurement-delay-lets-traders-slash-prices",
+      "published": "2026-11-29",
+      "retrieved": "2026-12-04",
+      "period": "Current",
+      "signal": "Concern",
+      "topic": "Paddy",
+      "summary": "Farmers reported delayed purchases and lower trader offers at procurement centres in late November.",
+      "limitation": "Reported local conditions, not representative polling or a measured January outcome."
+    },
+    {
+      "id": "E14",
+      "state": "Telangana",
+      "dimension": "Agriculture",
+      "title": "Farmers stage protest demanding procurement of paddy in Nizamabad",
+      "publisher": "telanganatoday.com",
+      "url": "https://telanganatoday.com/farmers-stage-protest-demanding-procurement-of-paddy-in-nizamabad",
+      "published": "2025-05-10",
+      "retrieved": "2026-12-04",
+      "period": "Historical",
+      "signal": "Context",
+      "topic": "Paddy",
+      "summary": "Nizamabad farmers protested delays in paddy purchases during an earlier procurement cycle.",
+      "limitation": "Prior-period observation; not a January 2027 forecast."
+    },
+    {
+      "id": "E36",
+      "state": "Telangana",
+      "dimension": "Culture",
+      "title": "Telangana: Here is the Government holiday list for 2027",
+      "publisher": "Telangana Today",
+      "url": "https://telanganatoday.com/here-is-the-government-holiday-list-for-2027",
+      "published": "2026-11-30",
+      "retrieved": "2026-12-04",
+      "period": "Current",
+      "signal": "Context",
+      "topic": "Holiday calendar",
+      "summary": "The notified state list places Bhogi on 14 January and Sankranti on 15 January 2027.",
+      "limitation": "A notified holiday establishes timing, not participation or sentiment."
+    }
+  ],
+  "state_summaries": {
+    "Telangana": "Culture: Official state notifications confirm public holiday dates for Bhogi on 14 January and Sankranti on 15 January 2027, but current operational data regarding public sentiment and participation remain unavailable. Business: Available records for retail markets and transport operations are drawn entirely from historical festival cycles, leaving current business performance unmeasured. Agriculture: Current reports from late November 2026 cite delays at paddy procurement centers, exposing farmers to price reductions by private traders."
+  },
+  "regional_outlook": "Current direction is unresolved for 2 of 3 assessments. Compare local signals separately: a documented pilgrimage arrangement is not a retail sales forecast, and a district procurement concern does not establish a statewide harvest outcome."
+}

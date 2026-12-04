@@ -23,3 +23,5 @@ jobs:
       - run: python -m pytest --cov=pulse
       - run: python main.py --all --offline
       - run: python main.py --verify
+      - run: python main.py --verify examples/live/andhra-pradesh
+      - run: python main.py --verify examples/live/telangana

@@ -11,7 +11,7 @@ STATES = ("Andhra Pradesh", "Telangana", "Tamil Nadu", "Kerala", "Karnataka")
 DIMENSIONS = ("Culture", "Business", "Agriculture")
 AS_OF = date(2026, 12, 4)
 SEASON = "January 2027"
-PROMPT = "regional-brief-v1"
+PROMPT = "regional-brief-v2"
 
 
 class Strict(BaseModel):
@@ -76,8 +76,8 @@ class Batch(Strict):
 
 
 class Report(Batch):
-    schema_version: Literal["1"]
-    prompt_version: Literal["regional-brief-v1"]
+    schema_version: Literal["1", "2"]
+    prompt_version: Literal["regional-brief-v1", "regional-brief-v2"]
     season: Literal["January 2027"]
     as_of: date
     run_id: str = Field(pattern=r"^[0-9a-f]{32}$")

@@ -1,0 +1,222 @@
+{
+  "assessments": [
+    {
+      "state": "Andhra Pradesh",
+      "dimension": "Culture",
+      "sentiment": "INSUFFICIENT_EVIDENCE",
+      "rationale": "Current data for December 2026 lacks active observations regarding cultural sentiment or festive readiness. Historical records document village kite-flying celebrations in January 2026 and executive family gatherings in January 2025, alongside traditional government district listings of Sankranthi as a regional festival.",
+      "outlook": "If traditional community participation and seasonal return travel resume as observed in past years, then village gatherings and kite-flying observances will mark Sankranti in January 2027.",
+      "opportunity": "Promote cultural heritage programs and regional tourism initiatives around traditional Sankranthi events.",
+      "risk": "Relying solely on historical tradition without current tracking risks misjudging local civic and event management needs.",
+      "preparation": "Establish real-time monitoring of community event announcements and public sentiment heading into January.",
+      "limitation": "Historical observations from 2025 and 2026 and traditional festival listings do not reflect active December 2026 cultural sentiment.",
+      "refs": [
+        "E01",
+        "E02",
+        "E26"
+      ]
+    },
+    {
+      "state": "Andhra Pradesh",
+      "dimension": "Business",
+      "sentiment": "NEGATIVE",
+      "rationale": "Current evidence from November 2026 highlights market distress with state-imposed rice stock limits and retail price ceilings set through January 31 to curb hoarding. Historical records reflect recurring seasonal transport demand, including private bus fare spikes and state bus expansions during previous festive travel periods.",
+      "outlook": "If mandatory price ceilings and stock limits successfully deter hoarding, then retail rice prices will remain stable through January 2027, though commercial trader margins will face sustained compliance pressure.",
+      "opportunity": "Streamline compliance tracking and transparent supply chain operations within mandated price ceilings.",
+      "risk": "Aggressive stock restrictions may create market friction or supply withholding across retail distribution networks.",
+      "preparation": "Audit inventory management protocols to align with state price caps and stock limits through January.",
+      "limitation": "Supply intervention data reflects commercial distress but does not measure festive retail spending or transport operator revenue.",
+      "refs": [
+        "E03",
+        "E04",
+        "E05",
+        "E33"
+      ]
+    },
+    {
+      "state": "Andhra Pradesh",
+      "dimension": "Agriculture",
+      "sentiment": "NEGATIVE",
+      "rationale": "Current November 2026 reports reveal significant agricultural distress due to submerged paddy crops and damaged irrigation channels across Guntur and Bapatla following two cyclones. Historical context documents previous government assurances on paddy procurement following cyclone damage and earlier retail rice price increases.",
+      "outlook": "If canal repairs and disaster relief are delivered promptly to coastal districts, then standing paddy losses can be contained prior to the January harvest.",
+      "opportunity": "Accelerate infrastructure rehabilitation and distribute subsidized inputs to cyclone-affected farming clusters.",
+      "risk": "Unresolved irrigation damage and prolonged field flooding may lead to localized crop loss and harvest delays in January 2027.",
+      "preparation": "Deploy emergency engineering teams to repair sluices and set up localized paddy procurement centers.",
+      "limitation": "Localized crop damage reports in coastal districts do not constitute a comprehensive statewide harvest yield estimate.",
+      "refs": [
+        "E06",
+        "E07",
+        "E32"
+      ]
+    }
+  ],
+  "schema_version": "2",
+  "prompt_version": "regional-brief-v2",
+  "season": "January 2027",
+  "as_of": "2026-12-04",
+  "run_id": "72588d1cb6bb4b8f8646b2806000dd0a",
+  "started": "2026-12-04T18:03:45.040831Z",
+  "finished": "2026-12-04T18:04:21.665602Z",
+  "mode": "LIVE_GEMINI",
+  "model": "gemini-3.6-flash",
+  "states": [
+    "Andhra Pradesh"
+  ],
+  "evidence_digest": "f063c6bd08572f0a169de427ff4113e624a225230c248b42cb7d40311810860c",
+  "evidence": [
+    {
+      "id": "E01",
+      "state": "Andhra Pradesh",
+      "dimension": "Culture",
+      "title": "Kite-filled skies, festive villages mark Makar Sankranti in Andhra and Telangana",
+      "publisher": "telanganatoday.com",
+      "url": "https://telanganatoday.com/kite-filled-skies-festive-villages-mark-makar-sankranti-in-andhra-and-telangana",
+      "published": "2026-01-15",
+      "retrieved": "2026-12-04",
+      "period": "Historical",
+      "signal": "Context",
+      "topic": "Village celebrations",
+      "summary": "Reporting described festival observances in Andhra villages in January 2026.",
+      "limitation": "Prior-period observation; not a January 2027 forecast."
+    },
+    {
+      "id": "E02",
+      "state": "Andhra Pradesh",
+      "dimension": "Culture",
+      "title": "Watch: Andhra CM Naidu celebrates Sankranti with family in native village",
+      "publisher": "telanganatoday.com",
+      "url": "https://telanganatoday.com/watch-andhra-cm-naidu-celebrates-sankranti-with-family-in-native-village",
+      "published": "2025-01-13",
+      "retrieved": "2026-12-04",
+      "period": "Historical",
+      "signal": "Context",
+      "topic": "Family gatherings",
+      "summary": "A family celebration in the chief minister’s native village was documented in January 2025.",
+      "limitation": "Prior-period observation; not a January 2027 forecast."
+    },
+    {
+      "id": "E03",
+      "state": "Andhra Pradesh",
+      "dimension": "Business",
+      "title": "Post-Sankranti traffic surge on ORR and Vijayawada-Hyderabad highway",
+      "publisher": "telanganatoday.com",
+      "url": "https://telanganatoday.com/post-sankranti-traffic-surge-on-orr-and-vijayawada-hyderabad-highway",
+      "published": "2026-01-18",
+      "retrieved": "2026-12-04",
+      "period": "Historical",
+      "signal": "Context",
+      "topic": "Transport",
+      "summary": "Return traffic built up on the Vijayawada–Hyderabad corridor after the 2026 festival.",
+      "limitation": "Prior-period observation; not a January 2027 forecast."
+    },
+    {
+      "id": "E04",
+      "state": "Andhra Pradesh",
+      "dimension": "Business",
+      "title": "Private bus fares surge ahead of Sankranti in Telangana, Andhra Pradesh",
+      "publisher": "telanganatoday.com",
+      "url": "https://telanganatoday.com/private-bus-fares-surge-ahead-of-sankranti-in-telangana-andhra-pradesh",
+      "published": "2026-01-08",
+      "retrieved": "2026-12-04",
+      "period": "Historical",
+      "signal": "Context",
+      "topic": "Transport",
+      "summary": "Private bus fares rose on routes serving the two Telugu states in the 2026 travel period.",
+      "limitation": "Prior-period observation; not a January 2027 forecast."
+    },
+    {
+      "id": "E05",
+      "state": "Andhra Pradesh",
+      "dimension": "Business",
+      "title": "APSRTC to run 6,400 special buses for Sankranti",
+      "publisher": "telanganatoday.com",
+      "url": "https://telanganatoday.com/apsrtc-to-run-6400-special-buses-for-sankranti",
+      "published": "2023-01-05",
+      "retrieved": "2026-12-04",
+      "period": "Historical",
+      "signal": "Context",
+      "topic": "Transport",
+      "summary": "APSRTC planned additional buses for the 2023 season.",
+      "limitation": "Prior-period observation; not a January 2027 forecast."
+    },
+    {
+      "id": "E06",
+      "state": "Andhra Pradesh",
+      "dimension": "Agriculture",
+      "title": "Assure cyclone-affected farmers of paddy procurement: Andhra Pradesh chief minister tells MLAs",
+      "publisher": "thesouthfirst.com",
+      "url": "https://thesouthfirst.com/pti/assure-cyclone-affected-farmers-of-paddy-procurement-ap-cm-tells-mlas/",
+      "published": "2023-12-13",
+      "retrieved": "2026-12-04",
+      "period": "Historical",
+      "signal": "Context",
+      "topic": "Paddy",
+      "summary": "After a cyclone, the state directed legislators to reassure affected farmers about paddy procurement.",
+      "limitation": "Prior-period observation; not a January 2027 forecast."
+    },
+    {
+      "id": "E07",
+      "state": "Andhra Pradesh",
+      "dimension": "Agriculture",
+      "title": "From ₹1,400 per bag to ₹1,750 per bag: Why rice prices are rising in Andhra Pradesh",
+      "publisher": "thesouthfirst.com",
+      "url": "https://thesouthfirst.com/andhrapradesh/from-%e2%82%b91400-per-bag-to-%e2%82%b91750-per-bag-why-rice-prices-are-rising-in-andhra-pradesh/",
+      "published": "2026-09-22",
+      "retrieved": "2026-12-04",
+      "period": "Historical",
+      "signal": "Context",
+      "topic": "Rice",
+      "summary": "September reporting described rising rice prices; retail rice is not a farm-gate paddy quote.",
+      "limitation": "Prior-period observation; not a January 2027 forecast."
+    },
+    {
+      "id": "E26",
+      "state": "Andhra Pradesh",
+      "dimension": "Culture",
+      "title": "Sankranthi",
+      "publisher": "Guntur District",
+      "url": "https://guntur.ap.gov.in/festival/sankranthi/",
+      "published": null,
+      "retrieved": "2026-12-04",
+      "period": "Tradition",
+      "signal": "Context",
+      "topic": "Regional observance",
+      "summary": "The district lists Sankranthi as a regional festival.",
+      "limitation": "Cultural context, not a measure of current sentiment."
+    },
+    {
+      "id": "E32",
+      "state": "Andhra Pradesh",
+      "dimension": "Agriculture",
+      "title": "Andhra CM Chandrababu Naidu inspects cyclone damage in Guntur, Bapatla; orders sluice repairs, promises relief",
+      "publisher": "South First",
+      "url": "https://thesouthfirst.com/andhrapradesh/andhra-cm-chandrababu-naidu-inspects-cyclone-damage-in-guntur-bapatla-orders-sluice-repairs-promises-relief/",
+      "published": "2026-11-06",
+      "retrieved": "2026-12-04",
+      "period": "Current",
+      "signal": "Concern",
+      "topic": "Paddy",
+      "summary": "In November, inspectors saw submerged paddy and damaged irrigation channels on a route through Guntur and Bapatla after two cyclones.",
+      "limitation": "Local damage is not a statewide yield estimate or proof of continuing January flooding."
+    },
+    {
+      "id": "E33",
+      "state": "Andhra Pradesh",
+      "dimension": "Business",
+      "title": "Andhra Pradesh imposes stock limits on rice to curb hoarding, caps prices at ₹47–₹82 a kg",
+      "publisher": "South First",
+      "url": "https://thesouthfirst.com/andhrapradesh/andhra-pradesh-imposes-stock-limits-on-rice-to-curb-hoarding-caps-prices-at-%e2%82%b947-%e2%82%b982-a-kg/",
+      "published": "2026-11-21",
+      "retrieved": "2026-12-04",
+      "period": "Current",
+      "signal": "Concern",
+      "topic": "Rice retail",
+      "summary": "The state imposed rice stock limits and retail price ceilings through January 31 following steep price increases.",
+      "limitation": "A supply constraint and intervention, not a measurement of festive sales or consumer approval."
+    }
+  ],
+  "state_summaries": {
+    "Andhra Pradesh": "Culture: Current data for December 2026 lacks active observations regarding cultural sentiment or festive readiness. Historical records document village kite-flying celebrations in January 2026 and executive family gatherings in January 2025, alongside traditional government district listings of Sankranthi as a regional festival. Business: Current evidence from November 2026 highlights market distress with state-imposed rice stock limits and retail price ceilings set through January 31 to curb hoarding. Historical records reflect recurring seasonal transport demand, including private bus fare spikes and state bus expansions during previous festive travel periods. Agriculture: Current November 2026 reports reveal significant agricultural distress due to submerged paddy crops and damaged irrigation channels across Guntur and Bapatla following two cyclones. Historical context documents previous government assurances on paddy procurement following cyclone damage and earlier retail rice price increases."
+  },
+  "regional_outlook": "Current direction is unresolved for 1 of 3 assessments. Compare local signals separately: a documented pilgrimage arrangement is not a retail sales forecast, and a district procurement concern does not establish a statewide harvest outcome."
+}

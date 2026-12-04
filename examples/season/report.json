@@ -4,7 +4,7 @@
       "state": "Andhra Pradesh",
       "dimension": "Culture",
       "sentiment": "INSUFFICIENT_EVIDENCE",
-      "rationale": "No current directional observation. Historical context (E01): Reporting described festival observances in Andhra villages in January 2026.",
+      "rationale": "No current directional observation.",
       "outlook": "If village gatherings recur, programme timing will matter more than a statewide attendance estimate.",
       "opportunity": "Coordinate family events with village organisers.",
       "risk": "One public celebration does not measure participation elsewhere.",
@@ -19,54 +19,57 @@
     {
       "state": "Andhra Pradesh",
       "dimension": "Business",
-      "sentiment": "INSUFFICIENT_EVIDENCE",
-      "rationale": "No current directional observation. Historical context (E03): Return traffic built up on the Vijayawada–Hyderabad corridor after the 2026 festival.",
-      "outlook": "If hometown travel repeats, outward and return journeys may need different schedules.",
-      "opportunity": "Use confirmed return bookings to release extra capacity.",
-      "risk": "Prior highway congestion cannot establish next season’s traffic.",
+      "sentiment": "NEGATIVE",
+      "rationale": "The state imposed rice stock limits and retail price ceilings through January 31 following steep price increases.",
+      "outlook": "If a retailer replenishes rice before January 31, check the applicable stock limit and price ceiling before placing the order.",
+      "opportunity": "Match order sizes to both legal inventory limits and confirmed local orders.",
+      "risk": "Earlier festive traffic does not establish grocery demand or imply room to raise rice prices.",
       "preparation": "Check reservations and supplier lead times before adding capacity.",
-      "limitation": "Prior-period observation; not a January 2027 forecast.",
+      "limitation": "Prior-period observation; not a January 2027 forecast.; A supply constraint and intervention, not a measurement of festive sales or consumer approval.",
       "refs": [
         "E03",
         "E04",
-        "E05"
+        "E05",
+        "E33"
       ]
     },
     {
       "state": "Andhra Pradesh",
       "dimension": "Agriculture",
-      "sentiment": "INSUFFICIENT_EVIDENCE",
-      "rationale": "No current directional observation. Historical context (E06): After a cyclone, the state directed legislators to reassure affected farmers about paddy procurement.",
+      "sentiment": "NEGATIVE",
+      "rationale": "In November, inspectors saw submerged paddy and damaged irrigation channels on a route through Guntur and Bapatla after two cyclones.",
       "outlook": "If local procurement changes following weather damage, dispatch timing may need revision.",
       "opportunity": "Confirm buyer acceptance terms ahead of harvest.",
       "risk": "Retail rice prices are not farm-gate paddy prices.",
       "preparation": "Confirm district arrivals, procurement terms and weather advisories before dispatch.",
-      "limitation": "Prior-period observation; not a January 2027 forecast.",
+      "limitation": "Prior-period observation; not a January 2027 forecast.; Local damage is not a statewide yield estimate or proof of continuing January flooding.",
       "refs": [
         "E06",
-        "E07"
+        "E07",
+        "E32"
       ]
     },
     {
       "state": "Telangana",
       "dimension": "Culture",
       "sentiment": "INSUFFICIENT_EVIDENCE",
-      "rationale": "No current directional observation. Historical context (E08): Hyderabad kite flying was accompanied by concerns over hazardous string.",
+      "rationale": "The notified state list places Bhogi on 14 January and Sankranti on 15 January 2027. Arrangements alone do not establish sentiment.",
       "outlook": "If kite events are scheduled, participation will depend on local arrangements.",
       "opportunity": "Confirm event permissions and safe materials with organisers.",
       "risk": "Past safety concerns should not be treated as evidence of current attendance.",
       "preparation": "Confirm dates and arrangements with local organisers.",
-      "limitation": "Prior-period observation; not a January 2027 forecast.",
+      "limitation": "Prior-period observation; not a January 2027 forecast.; A notified holiday establishes timing, not participation or sentiment.",
       "refs": [
         "E08",
-        "E09"
+        "E09",
+        "E36"
       ]
     },
     {
       "state": "Telangana",
       "dimension": "Business",
       "sentiment": "INSUFFICIENT_EVIDENCE",
-      "rationale": "No current directional observation. Historical context (E10): Hyderabad kite markets saw pre-festival activity in January 2026.",
+      "rationale": "No current directional observation.",
       "outlook": "If date-specific bookings build, transport and kite retailers may need short replenishment windows.",
       "opportunity": "Check inbound stock and return-trip reservations separately.",
       "risk": "Higher fares on selected routes do not establish retail demand.",
@@ -97,7 +100,7 @@
       "state": "Tamil Nadu",
       "dimension": "Culture",
       "sentiment": "INSUFFICIENT_EVIDENCE",
-      "rationale": "No current directional observation. Tradition context (E27): Thai Pongal centres on a cooked offering; Mattu Pongal honours cattle and Kaanum Pongal includes social visits.",
+      "rationale": "No current directional observation.",
       "outlook": "If planning community meals, distinguish Thai Pongal from cattle observances and visiting days.",
       "opportunity": "Align ingredients and venue availability with the local programme.",
       "risk": "Treating all Pongal days as interchangeable can mistime preparations.",
@@ -111,22 +114,23 @@
       "state": "Tamil Nadu",
       "dimension": "Business",
       "sentiment": "INSUFFICIENT_EVIDENCE",
-      "rationale": "No current directional observation. Historical context (E15): The contents of the 2025 Pongal gift pack drew debate; the account does not establish the next scheme.",
+      "rationale": "In Chennai, the makers of Gladiators announced a Pongal 2027 release window. Arrangements alone do not establish sentiment.",
       "outlook": "If a new gift distribution or special bus schedule is announced, check its dates before changing stock or staffing.",
       "opportunity": "Track official distribution contents and return travel notices.",
       "risk": "An earlier gift pack is not a standing purchase order.",
       "preparation": "Check reservations and supplier lead times before adding capacity.",
-      "limitation": "Prior-period observation; not a January 2027 forecast.",
+      "limitation": "Prior-period observation; not a January 2027 forecast.; One planned release is not confirmed ticket demand or box office revenue.",
       "refs": [
         "E15",
-        "E31"
+        "E31",
+        "E37"
       ]
     },
     {
       "state": "Tamil Nadu",
       "dimension": "Agriculture",
       "sentiment": "INSUFFICIENT_EVIDENCE",
-      "rationale": "No current directional observation. Historical context (E30): Sugarcane was added to an earlier Pongal gift hamper following criticism from growers and opposition parties.",
+      "rationale": "No current directional observation.",
       "outlook": "A new procurement notice could change cane delivery opportunities, but past inclusion establishes no entitlement.",
       "opportunity": "Check variety, quality and delivery requirements with the buyer.",
       "risk": "Committing cane before an order arrives leaves the grower exposed.",
@@ -172,7 +176,7 @@
       "state": "Kerala",
       "dimension": "Agriculture",
       "sentiment": "INSUFFICIENT_EVIDENCE",
-      "rationale": "No current directional observation. Historical context (E21): A Kerala court addressed growers’ credit treatment under the procurement scheme; this was not a pilgrimage effect.",
+      "rationale": "No current directional observation.",
       "outlook": "No festival-specific farm outlook follows from the historical paddy-finance evidence.",
       "opportunity": "Check district procurement and settlement notices independently of the pilgrimage.",
       "risk": "Using pilgrim arrivals to estimate paddy demand would conflate unrelated signals.",
@@ -186,7 +190,7 @@
       "state": "Karnataka",
       "dimension": "Culture",
       "sentiment": "INSUFFICIENT_EVIDENCE",
-      "rationale": "No current directional observation. Historical context (E25): A Bengaluru chef described foods prepared for the Sankranti meal.",
+      "rationale": "No current directional observation.",
       "outlook": "If local households plan Ellu Bella exchanges, verify customs in the community being served.",
       "opportunity": "Ask organisers about locally preferred ingredients.",
       "risk": "A documented tradition does not measure purchase volume.",
@@ -200,40 +204,42 @@
     {
       "state": "Karnataka",
       "dimension": "Business",
-      "sentiment": "INSUFFICIENT_EVIDENCE",
-      "rationale": "No current directional observation. Historical context (E24): Bengaluru transport fare changes prompted concern; the report is not a festival demand estimate.",
+      "sentiment": "NEGATIVE",
+      "rationale": "Households described budget pressure after bus fare and dairy price increases; eateries faced higher operating costs.",
       "outlook": "If transport costs affect customers, test changes against local bookings rather than assuming a festive surge.",
       "opportunity": "Check operator tariffs before publishing package prices.",
       "risk": "Bengaluru fare reporting does not describe rural spending.",
       "preparation": "Check reservations and supplier lead times before adding capacity.",
-      "limitation": "Prior-period observation; not a January 2027 forecast.",
+      "limitation": "Prior-period observation; not a January 2027 forecast.; Cost pressure is not a festival-specific sales decline.",
       "refs": [
-        "E24"
+        "E24",
+        "E35"
       ]
     },
     {
       "state": "Karnataka",
       "dimension": "Agriculture",
-      "sentiment": "INSUFFICIENT_EVIDENCE",
-      "rationale": "No current directional observation. Historical context (E22): Cane growers continued a price protest while talks were proposed in September.",
+      "sentiment": "NEGATIVE",
+      "rationale": "A Kalaburagi grower described rain and irrigation shortfalls affecting his cotton and cane; reporting also documented wider drought damage.",
       "outlook": "If cane prices remain disputed locally, delivery and payment decisions may depend on mill terms.",
       "opportunity": "Verify the current written rate with the receiving mill.",
       "risk": "A price requested by growers is not a settled procurement price.",
       "preparation": "Confirm district arrivals, procurement terms and weather advisories before dispatch.",
-      "limitation": "Prior-period observation; not a January 2027 forecast.",
+      "limitation": "Prior-period observation; not a January 2027 forecast.; One grower’s account does not quantify January harvests.",
       "refs": [
         "E22",
-        "E23"
+        "E23",
+        "E34"
       ]
     }
   ],
-  "schema_version": "1",
-  "prompt_version": "regional-brief-v1",
+  "schema_version": "2",
+  "prompt_version": "regional-brief-v2",
   "season": "January 2027",
   "as_of": "2026-12-04",
-  "run_id": "df901aca08074570941e6e4b8002ef8d",
-  "started": "2026-12-04T13:23:21.413938Z",
-  "finished": "2026-12-04T13:23:21.414938Z",
+  "run_id": "104134f57b1f43ebb3ea93396ee9b08d",
+  "started": "2026-12-04T18:11:54.105295Z",
+  "finished": "2026-12-04T18:11:54.106292Z",
   "mode": "OFFLINE_EXAMPLE",
   "model": null,
   "states": [
@@ -243,7 +249,7 @@
     "Kerala",
     "Karnataka"
   ],
-  "evidence_digest": "305134b79dadd163a043e1a81d0196080be7dfd64bb5496bc53f9b30daf6ec75",
+  "evidence_digest": "f063c6bd08572f0a169de427ff4113e624a225230c248b42cb7d40311810860c",
   "evidence": [
     {
       "id": "E01",
@@ -709,14 +715,104 @@
       "topic": "Transport",
       "summary": "The state announced extra return buses for the 2022 Pongal holiday.",
       "limitation": "Prior-period observation; not a January 2027 forecast."
+    },
+    {
+      "id": "E32",
+      "state": "Andhra Pradesh",
+      "dimension": "Agriculture",
+      "title": "Andhra CM Chandrababu Naidu inspects cyclone damage in Guntur, Bapatla; orders sluice repairs, promises relief",
+      "publisher": "South First",
+      "url": "https://thesouthfirst.com/andhrapradesh/andhra-cm-chandrababu-naidu-inspects-cyclone-damage-in-guntur-bapatla-orders-sluice-repairs-promises-relief/",
+      "published": "2026-11-06",
+      "retrieved": "2026-12-04",
+      "period": "Current",
+      "signal": "Concern",
+      "topic": "Paddy",
+      "summary": "In November, inspectors saw submerged paddy and damaged irrigation channels on a route through Guntur and Bapatla after two cyclones.",
+      "limitation": "Local damage is not a statewide yield estimate or proof of continuing January flooding."
+    },
+    {
+      "id": "E33",
+      "state": "Andhra Pradesh",
+      "dimension": "Business",
+      "title": "Andhra Pradesh imposes stock limits on rice to curb hoarding, caps prices at ₹47–₹82 a kg",
+      "publisher": "South First",
+      "url": "https://thesouthfirst.com/andhrapradesh/andhra-pradesh-imposes-stock-limits-on-rice-to-curb-hoarding-caps-prices-at-%e2%82%b947-%e2%82%b982-a-kg/",
+      "published": "2026-11-21",
+      "retrieved": "2026-12-04",
+      "period": "Current",
+      "signal": "Concern",
+      "topic": "Rice retail",
+      "summary": "The state imposed rice stock limits and retail price ceilings through January 31 following steep price increases.",
+      "limitation": "A supply constraint and intervention, not a measurement of festive sales or consumer approval."
+    },
+    {
+      "id": "E34",
+      "state": "Karnataka",
+      "dimension": "Agriculture",
+      "title": "Parched fields, farmer distress, rising food prices as Karnataka faces its worst drought in decades",
+      "publisher": "South First",
+      "url": "https://thesouthfirst.com/karnataka/parched-fields-farmer-distress-rising-food-prices-as-karnataka-faces-its-worst-drought-in-decades/",
+      "published": "2026-11-17",
+      "retrieved": "2026-12-04",
+      "period": "Current",
+      "signal": "Concern",
+      "topic": "Rainfed crops",
+      "summary": "A Kalaburagi grower described rain and irrigation shortfalls affecting his cotton and cane; reporting also documented wider drought damage.",
+      "limitation": "One grower’s account does not quantify January harvests."
+    },
+    {
+      "id": "E35",
+      "state": "Karnataka",
+      "dimension": "Business",
+      "title": "Karnataka households feel the squeeze as milk and bus fare hikes add to rising living costs",
+      "publisher": "South First",
+      "url": "https://thesouthfirst.com/karnataka/karnataka-households-feel-the-squeeze-as-milk-and-bus-fare-hikes-add-to-rising-living-costs/",
+      "published": "2026-11-04",
+      "retrieved": "2026-12-04",
+      "period": "Current",
+      "signal": "Concern",
+      "topic": "Transport and food",
+      "summary": "Households described budget pressure after bus fare and dairy price increases; eateries faced higher operating costs.",
+      "limitation": "Cost pressure is not a festival-specific sales decline."
+    },
+    {
+      "id": "E36",
+      "state": "Telangana",
+      "dimension": "Culture",
+      "title": "Telangana: Here is the Government holiday list for 2027",
+      "publisher": "Telangana Today",
+      "url": "https://telanganatoday.com/here-is-the-government-holiday-list-for-2027",
+      "published": "2026-11-30",
+      "retrieved": "2026-12-04",
+      "period": "Current",
+      "signal": "Context",
+      "topic": "Holiday calendar",
+      "summary": "The notified state list places Bhogi on 14 January and Sankranti on 15 January 2027.",
+      "limitation": "A notified holiday establishes timing, not participation or sentiment."
+    },
+    {
+      "id": "E37",
+      "state": "Tamil Nadu",
+      "dimension": "Business",
+      "title": "Ajith Kumar’s docufilm ‘Gladiators’ to hit screens for Pongal next year",
+      "publisher": "Telangana Today",
+      "url": "https://telanganatoday.com/ajith-kumar-s-docufilm-gladiators-to-hit-screens-for-pongal-next-year",
+      "published": "2026-12-04",
+      "retrieved": "2026-12-04",
+      "period": "Current",
+      "signal": "Context",
+      "topic": "Cinema",
+      "summary": "In Chennai, the makers of Gladiators announced a Pongal 2027 release window.",
+      "limitation": "One planned release is not confirmed ticket demand or box office revenue."
     }
   ],
   "state_summaries": {
-    "Andhra Pradesh": "Culture: No current directional observation. Historical context (E01): Reporting described festival observances in Andhra villages in January 2026. Business: No current directional observation. Historical context (E03): Return traffic built up on the Vijayawada–Hyderabad corridor after the 2026 festival. Agriculture: No current directional observation. Historical context (E06): After a cyclone, the state directed legislators to reassure affected farmers about paddy procurement.",
-    "Telangana": "Culture: No current directional observation. Historical context (E08): Hyderabad kite flying was accompanied by concerns over hazardous string. Business: No current directional observation. Historical context (E10): Hyderabad kite markets saw pre-festival activity in January 2026. Agriculture: Farmers reported delayed purchases and lower trader offers at procurement centres in late November.",
-    "Tamil Nadu": "Culture: No current directional observation. Tradition context (E27): Thai Pongal centres on a cooked offering; Mattu Pongal honours cattle and Kaanum Pongal includes social visits. Business: No current directional observation. Historical context (E15): The contents of the 2025 Pongal gift pack drew debate; the account does not establish the next scheme. Agriculture: No current directional observation. Historical context (E30): Sugarcane was added to an earlier Pongal gift hamper following criticism from growers and opposition parties.",
-    "Kerala": "Culture: Sabarimala opened for the Mandala–Makaravilakku season in November. The temple board announced pilgrim insurance before opening. Arrangements alone do not establish sentiment. Business: A higher daily darshan limit was approved; the minister cited crowding at booking counters. Health services activated hospitals, aid centres and a helpline for the pilgrimage. Agriculture: No current directional observation. Historical context (E21): A Kerala court addressed growers’ credit treatment under the procurement scheme; this was not a pilgrimage effect.",
-    "Karnataka": "Culture: No current directional observation. Historical context (E25): A Bengaluru chef described foods prepared for the Sankranti meal. Business: No current directional observation. Historical context (E24): Bengaluru transport fare changes prompted concern; the report is not a festival demand estimate. Agriculture: No current directional observation. Historical context (E22): Cane growers continued a price protest while talks were proposed in September."
+    "Andhra Pradesh": "Culture: No current directional observation. Business: The state imposed rice stock limits and retail price ceilings through January 31 following steep price increases. Agriculture: In November, inspectors saw submerged paddy and damaged irrigation channels on a route through Guntur and Bapatla after two cyclones.",
+    "Telangana": "Culture: The notified state list places Bhogi on 14 January and Sankranti on 15 January 2027. Arrangements alone do not establish sentiment. Business: No current directional observation. Agriculture: Farmers reported delayed purchases and lower trader offers at procurement centres in late November.",
+    "Tamil Nadu": "Culture: No current directional observation. Business: In Chennai, the makers of Gladiators announced a Pongal 2027 release window. Arrangements alone do not establish sentiment. Agriculture: No current directional observation.",
+    "Kerala": "Culture: Sabarimala opened for the Mandala–Makaravilakku season in November. The temple board announced pilgrim insurance before opening. Arrangements alone do not establish sentiment. Business: A higher daily darshan limit was approved; the minister cited crowding at booking counters. Health services activated hospitals, aid centres and a helpline for the pilgrimage. Agriculture: No current directional observation.",
+    "Karnataka": "Culture: No current directional observation. Business: Households described budget pressure after bus fare and dairy price increases; eateries faced higher operating costs. Agriculture: A Kalaburagi grower described rain and irrigation shortfalls affecting his cotton and cane; reporting also documented wider drought damage."
   },
-  "regional_outlook": "Current direction is unresolved for 13 of 15 assessments. Compare local signals separately: a documented pilgrimage arrangement is not a retail sales forecast, and a district procurement concern does not establish a statewide harvest outcome."
+  "regional_outlook": "Current direction is unresolved for 9 of 15 assessments. Compare local signals separately: a documented pilgrimage arrangement is not a retail sales forecast, and a district procurement concern does not establish a statewide harvest outcome."
 }

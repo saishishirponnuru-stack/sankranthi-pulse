@@ -12,8 +12,10 @@ from .preparation import BRIEFS
 REGISTRY = Path(__file__).resolve().parents[1] / "data" / "evidence.json"
 
 
-def sources() -> list[Source]:
-    records = TypeAdapter(list[Source]).validate_json(REGISTRY.read_bytes())
+def sources(version: str = "2") -> list[Source]:
+    records = TypeAdapter(list[Source]).validate_json(
+        (REGISTRY.with_name("evidence-v1.json") if version == "1" else REGISTRY).read_bytes()
+    )
     if len({s.id for s in records}) != len(records) or any(
         s.state not in STATES
         or s.retrieved > AS_OF
@@ -49,12 +51,9 @@ def classification(records: list[Source]) -> Sentiment:
 def offline(state: str, dim, records: list[Source]) -> Assessment:
     current = [s.summary for s in records if s.period == "Current"]
     brief = BRIEFS[state, dim]
-    baseline = next((s for s in records if s.period != "Current"), None)
     rationale = " ".join(current)
     if not rationale:
         rationale = "No current directional observation."
-        if baseline:
-            rationale += f" {baseline.period} context ({baseline.id}): {baseline.summary}"
     elif classification(records) == Sentiment.UNKNOWN:
         rationale += " Arrangements alone do not establish sentiment."
     action = {
@@ -114,7 +113,8 @@ def validate(report: Report, records: list[Source]) -> None:
         if r.sentiment != classification(items):
             raise ValueError("Classification inconsistent with dated evidence signals")
     if (
-        report.evidence != [s for s in records if s.state in states]
+        report.prompt_version != "regional-brief-v" + report.schema_version
+        or report.evidence != [s for s in records if s.state in states]
         or report.evidence_digest != digest(records)
         or report.as_of != AS_OF
         or report.finished < report.started
@@ -125,25 +125,35 @@ def validate(report: Report, records: list[Source]) -> None:
         raise ValueError("Inconsistent report metadata or synthesis")
 
 
-def generate(states: Sequence[str], live: bool = False) -> Report:
+def generate(states: Sequence[str], live: bool = False, checkpoints: Path | None = None) -> Report:
     started = datetime.now(timezone.utc)
     records = sources()
     model = None
     if live:
         from .provider import analyse
 
-        rows, model = analyse(states, records)
+        rows, model = analyse(states, records, checkpoints)
     else:
         rows = [offline(s, d, relevant(records, s, d)) for s in states for d in DIMENSIONS]
+    return assemble(states, rows, model, started, records)
+
+
+def assemble(
+    states: Sequence[str],
+    rows: list[Assessment],
+    model: str | None,
+    started: datetime,
+    records: list[Source],
+) -> Report:
     report = Report(
-        schema_version="1",
-        prompt_version="regional-brief-v1",
+        schema_version="2",
+        prompt_version="regional-brief-v2",
         season="January 2027",
         as_of=AS_OF,
         run_id=uuid4().hex,
         started=started,
         finished=datetime.now(timezone.utc),
-        mode="LIVE_GEMINI" if live else "OFFLINE_EXAMPLE",
+        mode="LIVE_GEMINI" if model else "OFFLINE_EXAMPLE",
         model=model,
         states=list(states),
         evidence_digest=digest(records),

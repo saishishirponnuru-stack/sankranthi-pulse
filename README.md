@@ -10,31 +10,60 @@
 
 ### Quick start · Python 3.12
 
-```sh
-git clone https://github.com/saishishirponnuru-stack/sankranthi-pulse.git
-cd sankranthi-pulse
-python -m venv .venv
-```
+1. **Clone and enter the project.**
 
-Activate with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on Linux. Then:
+   ```sh
+   git clone https://github.com/saishishirponnuru-stack/sankranthi-pulse.git
+   cd sankranthi-pulse
+   ```
 
-```sh
-python -m pip install -r requirements.txt
-python main.py --all --offline
-python main.py --verify
-python -m streamlit run dashboard.py
-```
+2. **Create and activate a virtual environment.** In Windows PowerShell:
 
-The first run prints a new bundle directory under `reports/`. Pass that path after `--verify` to check your run. Without a path, verification checks the shipped example. Open the local URL printed by Streamlit.
+   ```powershell
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
 
-**Live Gemini:** Set `GOOGLE_API_KEY` or `GEMINI_API_KEY` in your environment or in a local copy of [.env.example](.env.example) named `.env`. Google takes precedence. Set `GEMINI_MODEL` to a model enabled for your account; the default request is `gemini-2.5-flash`. Try one state before a full run:
+   On Linux:
 
-```sh
-python main.py --state "Kerala" --live
-python main.py --all --live
-```
+   ```sh
+   python3.12 -m venv .venv
+   source .venv/bin/activate
+   ```
 
-**Verification status:** No authorized Gemini credential was available in the release environment. No live response or model availability is claimed. The demo is narrated by Sarvam Ratan (bulbul:v3, en-IN). The demo and packaged reports are explicitly offline; failure never triggers an automatic fallback.
+3. **Install and run all 15 assessments offline.**
+
+   ```sh
+   python -m pip install -r requirements.txt
+   python main.py --all --offline
+   python main.py --verify
+   ```
+
+   Verification defaults to the [packaged offline example](examples/season/brief.md). To check a new run, pass its printed bundle directory after `--verify`.
+
+4. **Inspect genuine Gemini results or run your own.** [Saved live examples and content review](examples/live/README.md) cover Andhra Pradesh and Telangana. Both used **gemini-3.6-flash**. Google reported a daily quota limit on Tamil Nadu; **no completed five-state live report is claimed**.
+
+   ```sh
+   python main.py --verify examples/live/andhra-pradesh
+   python main.py --verify examples/live/telangana
+   ```
+
+   For fresh generation, configure an authorized key in your environment or a local copy of [.env.example](.env.example) named `.env`. `GOOGLE_API_KEY` takes precedence over `GEMINI_API_KEY`. Override `GEMINI_MODEL` only if needed.
+
+   ```sh
+   python main.py --state "Kerala" --live
+   python main.py --all --live
+   ```
+
+   After an interruption, append `--resume PATH` to the full live command, replacing PATH with the printed state-checkpoint directory. Verified matching states are reused. A quota failure does not produce an offline substitute.
+
+5. **Open the dashboard.**
+
+   ```sh
+   python -m streamlit run dashboard.py
+   ```
+
+   Compare the [three time perspectives](docs/time-perspectives.png) in **Season overview**. In **Analysis studio**, open a saved live state without spending quota.
 
 ### Challenge coverage
 
@@ -72,7 +101,21 @@ The challenge's prompt automation is implemented as observable analytical stages
 - **Readiness planner** changes the operational checklist when you change a hypothetical assumption, without inventing demand or revenue. [Planner preview](docs/planner.png).
 - **Analysis studio** runs the full offline or live workflow and downloads the active report.
 
+### Repository map
+
+```text
+main.py · dashboard.py       CLI and Streamlit entry points
+pulse/                      contracts, provider, diagnostics, analysis, planner, exports
+data/                       current registry and legacy verification snapshot
+examples/season/            full offline suite
+examples/live/              individually verified state bundles
+tests/ · .github/workflows/  regression tests and cross-platform CI
+docs/                       methodology, screenshots and narrated walkthrough
+```
+
 ### Verification and limitations
+
+44 tests passed locally; 95% statement coverage of the core package. The Streamlit regression switches from a saved live state back to the full offline report. The CI badge links to the actual hosted results.
 
 ```sh
 python -m pip install -r requirements-dev.txt
@@ -82,6 +125,6 @@ mypy pulse main.py
 bandit -q -r pulse main.py dashboard.py
 ```
 
-This is a curated **4 December 2026 snapshot**, not a live news feed or a public-opinion poll. Of 15 cells, 13 lack enough current directional evidence. A verified manifest detects inconsistencies, not factual truth or authorship. Windows and Ubuntu CI results are available from the badge above.
+This is a curated **4 December 2026 snapshot**, not a live news feed or a public-opinion poll. The 37 records support five negative and one mixed current assessment; nine remain insufficient. Every cell still has a conditional planning outlook. A verified manifest detects inconsistencies, not factual truth or authorship. Windows and Ubuntu CI results are available from the badge above.
 
 Developed by **P. Sai Shishir** ([@saishishirponnuru-stack](https://github.com/saishishirponnuru-stack)) for the SelfAttention.in Sankranthi Business Sentiment Challenge.

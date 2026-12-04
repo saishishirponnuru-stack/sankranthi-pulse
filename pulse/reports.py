@@ -8,16 +8,37 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .analysis import sources, validate
-from .contracts import Report
+from .contracts import Assessment, Report
+
+
+def temporal_notes(report: Report, row: Assessment) -> tuple[list[str], list[str]]:
+    current: list[str] = []
+    context: list[str] = []
+    for source in report.evidence:
+        if source.id in row.refs:
+            line = (
+                f"{source.id} · {source.published or 'undated'} · {source.period}: {source.summary}"
+            )
+            (current if source.period == "Current" else context).append(line)
+    return current, context
 
 
 def render(report: Report) -> dict[str, bytes]:
-    records = {s.id: s for s in sources()}
+    records = {s.id: s for s in report.evidence}
     buf = io.StringIO(newline="")
     writer = csv.writer(buf, lineterminator="\n")
-    writer.writerow(
-        ["state", "dimension", "sentiment", "interpretation", "outlook", "preparation", "evidence"]
-    )
+    header = [
+        "state",
+        "dimension",
+        "sentiment",
+        "interpretation",
+        "outlook",
+        "preparation",
+        "evidence",
+    ]
+    if report.schema_version == "2":
+        header.extend(["current_observations", "historical_context"])
+    writer.writerow(header)
     md = [
         f"# Sankranthi Pulse | {report.season}",
         f"{report.mode} · As of {report.as_of}",
@@ -33,6 +54,9 @@ def render(report: Report) -> dict[str, bytes]:
             r.preparation,
             ", ".join(r.refs),
         ]
+        current, past = temporal_notes(report, r)
+        if report.schema_version == "2":
+            values.extend([" | ".join(current), " | ".join(past)])
         writer.writerow(
             ["'" + v if v.lstrip().startswith(("=", "+", "-", "@")) else v for v in values]
         )
@@ -47,6 +71,15 @@ def render(report: Report) -> dict[str, bytes]:
                 f"Limitations: {r.limitation}",
             ]
         )
+        if report.schema_version == "2":
+            md.extend(
+                [
+                    "**Dated current evidence**",
+                    *(current or ["None in snapshot."]),
+                    "**Historical and cultural context**",
+                    *(past or ["None in snapshot."]),
+                ]
+            )
         for ref in r.refs:
             s = records[ref]
             md.append(
@@ -64,7 +97,7 @@ def hashes(files: dict[str, bytes]) -> dict[str, str]:
 
 
 def publish(report: Report, parent: Path) -> Path:
-    validate(report, sources())
+    validate(report, sources(report.schema_version))
     parent.mkdir(parents=True, exist_ok=True)
     target = parent / report.run_id
     files = render(report)
@@ -91,7 +124,7 @@ def verify(folder: Path) -> Report:
         raise ValueError("Missing or unsafe report artifact")
     files = {n: (folder / n).read_bytes() for n in names[:-1]}
     report = Report.model_validate_json(files["report.json"])
-    validate(report, sources())
+    validate(report, sources(report.schema_version))
     if hashes(files) != json.loads((folder / names[-1]).read_bytes()) or files != render(report):
         raise ValueError("Bundle content or manifest mismatch")
     return report

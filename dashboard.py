@@ -1,12 +1,15 @@
 """Interactive view of the same validated data contract as the CLI."""
 
+from pathlib import Path
+from tempfile import mkdtemp
+
 import streamlit as st
 from pydantic import ValidationError
 
 from pulse.analysis import generate, sources
 from pulse.contracts import DIMENSIONS, STATES
 from pulse.planner import SCENARIOS, SECTORS, plan
-from pulse.reports import render
+from pulse.reports import render, temporal_notes, verify
 
 st.set_page_config(
     page_title="Sankranthi Pulse · Season intelligence", page_icon="🌾", layout="wide"
@@ -28,7 +31,7 @@ st.sidebar.title("Sankranthi Pulse")
 st.sidebar.caption("Understanding the season beyond the celebration.")
 page = st.sidebar.radio("Workspace", pages)
 st.sidebar.divider()
-st.sidebar.caption(f"{report.mode.replace('_', ' ')}  ·  As of {report.as_of}")
+active_status = st.sidebar.empty()
 st.caption("SOUTH INDIA   /   JANUARY 2027")
 st.title(page.capitalize())
 
@@ -44,7 +47,17 @@ def source_card(s):
 def assessment(r):
     st.subheader(r.state + " · " + r.dimension)
     st.caption(r.sentiment.replace("_", " "))
+    st.markdown("**Current observation**")
     st.write(r.rationale)
+    _, past = temporal_notes(report, r)
+    if past:
+        st.markdown("**Historical and cultural context**")
+        for note in past:
+            st.write(note)
+    if report.mode == "LIVE_GEMINI":
+        st.caption(
+            "Model interpretation: the conditional outcome is not established by the citation. Use dated source notes for factual decisions."
+        )
     st.write("**Conditional outlook.**", r.outlook)
     st.write("**Opportunity.**", r.opportunity)
     st.write("**Risk.**", r.risk)
@@ -66,19 +79,20 @@ if page == pages[0]:
         [
             ("States covered", len(report.states)),
             ("Regional assessments", len(report.assessments)),
-            ("Evidence records", len(records)),
+            ("Evidence records", len(report.evidence)),
         ],
         strict=True,
     ):
         col.metric(label, value, border=True)
     st.subheader("Regional sentiment matrix")
+    st.caption(
+        "Current signals only. An open question is a gap in dated directional evidence, not a neutral finding."
+    )
     matrix = [
         {
             "State": state,
             **{
-                r.dimension: r.sentiment.replace(
-                    "INSUFFICIENT_EVIDENCE", "Insufficient evidence"
-                ).title()
+                r.dimension: r.sentiment.replace("INSUFFICIENT_EVIDENCE", "Open question").title()
                 for r in report.assessments
                 if r.state == state
             },
@@ -91,6 +105,27 @@ if page == pages[0]:
         alt="State-by-dimension assessment of current directional evidence.",
     )
     st.write(report.regional_outlook)
+    st.subheader("From evidence to a January decision")
+    left, right = st.columns(2)
+    focus = left.selectbox("Focus state", report.states)
+    lens = right.selectbox("Focus perspective", DIMENSIONS, index=1)
+    row = next(r for r in report.assessments if r.state == focus and r.dimension == lens)
+    current, past = temporal_notes(report, row)
+    for col, label, notes in zip(
+        st.columns(3, border=True),
+        ("Current observation", "Historical baseline", "January 2027 outlook"),
+        (
+            current[:1] or ["No dated current observation."],
+            past[:1] or ["No prior context in this snapshot."],
+            [row.outlook],
+        ),
+        strict=True,
+    ):
+        col.markdown("**" + label + "**")
+        col.write(notes[0])
+    st.caption(
+        f"Coverage: {len(current)} current · {len(past)} historical or cultural · {len(row.refs)} sources in this assessment."
+    )
 elif page in pages[1:4]:
     state = st.selectbox("State", report.states)
     dim = (
@@ -151,13 +186,43 @@ else:
     st.code(
         "Scoped evidence → LangChain prompt → Gemini structured output → citation & coverage checks"
     )
+    saved = Path(__file__).resolve().parent / "examples" / "live"
+    bundles = sorted(path for path in saved.glob("*") if (path / "manifest.json").is_file())
+    selected = (
+        st.selectbox(
+            "Saved live state",
+            bundles,
+            format_func=lambda path: path.name.replace("-", " ").title(),
+        )
+        if bundles
+        else None
+    )
+    if selected and st.button("Open verified live example"):
+        try:
+            st.session_state.report = report = verify(selected)
+            st.success(
+                f"Opened saved {report.mode} · {len(report.assessments)} assessments · no new provider call."
+            )
+        except (ValueError, OSError):
+            st.error("Saved report could not be verified.")
     mode = st.radio("Execution mode", ["Offline example", "Live Gemini"], horizontal=True)
     if st.button("Run analysis", type="primary"):
         try:
             with st.spinner("Validating the regional report…"):
-                fresh = generate(STATES, mode == "Live Gemini")
+                work = None
+                if mode == "Live Gemini":
+                    if "checkpoints" not in st.session_state:
+                        root = Path("reports")
+                        root.mkdir(exist_ok=True)
+                        st.session_state.checkpoints = mkdtemp(prefix="state-work-", dir=root)
+                    work = Path(st.session_state.checkpoints)
+                fresh = generate(STATES, mode == "Live Gemini", work)
+                if work is not None:
+                    del st.session_state.checkpoints
             st.session_state.report = report = fresh
             st.success(f"Validated {len(report.assessments)} assessments.")
+        except OSError:
+            st.error("Unable to save state checkpoints. Check local storage and retry.")
         except ValidationError:
             st.error("Invalid structured result. Previous report retained.")
         except ValueError as exc:
@@ -167,3 +232,5 @@ else:
     )
     for name, data in render(report).items():
         st.download_button("Download " + name, data, file_name=name)
+
+active_status.caption(f"{report.mode.replace('_', ' ')}  ·  As of {report.as_of}")
