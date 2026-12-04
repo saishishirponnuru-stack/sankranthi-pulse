@@ -4,7 +4,7 @@
 
 **What can a planner actually infer about January 2027?** Farmers reported delayed paddy purchases in Telangana in November. In Kerala, expanded pilgrimage services coexist with crowding concerns. Neither observation tells us how much a shop will sell in January. Sankranthi Pulse keeps the observation, interpretation and preparation decision separate.
 
-[Watch the two-minute captioned walkthrough](https://github.com/saishishirponnuru-stack/sankranthi-pulse/raw/refs/heads/main/docs/demonstration.mp4) · [Read the offline brief](examples/season/brief.md) · [Inspect the evidence](data/evidence.json)
+[Watch the two-minute narrated walkthrough](https://github.com/saishishirponnuru-stack/sankranthi-pulse/raw/refs/heads/main/docs/demonstration.mp4) · [Read the offline brief](examples/season/brief.md) · [Inspect the evidence](data/evidence.json)
 
 ![Season overview showing the five-state matrix](docs/overview.png)
 
@@ -34,7 +34,7 @@ python main.py --state "Kerala" --live
 python main.py --all --live
 ```
 
-**Verification status:** No authorized Gemini credential was available in the release environment. No live response or model availability is claimed. The demo and packaged reports are explicitly offline; failure never triggers an automatic fallback.
+**Verification status:** No authorized Gemini credential was available in the release environment. No live response or model availability is claimed. The demo is narrated by Sarvam Ratan (bulbul:v3, en-IN). The demo and packaged reports are explicitly offline; failure never triggers an automatic fallback.
 
 ### Challenge coverage
 
