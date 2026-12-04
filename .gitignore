@@ -1,0 +1,9 @@
+.venv/
+.env
+.env.*
+!.env.example
+.local/
+reports/
+__pycache__/
+.*_cache/
+.coverage

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 245" role="img" aria-labelledby="title desc">
+<title id="title">Sankranthi Pulse</title><desc id="desc">Regional Festival and Business Intelligence. Understanding the season beyond the celebration.</desc>
+<defs><pattern id="field" width="180" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><path d="M0 6 Q45 -3 90 6 T180 6" fill="none" stroke="#668c71"/></pattern></defs>
+<rect width="1200" height="245" rx="12" fill="#163d34"/><circle cx="1050" cy="76" r="46" fill="#dcaa5f"/>
+<path d="M690 180Q800 110 930 152T1200 131V245H690Z" fill="url(#field)"/>
+<path d="M798 37l47 22-22 43-38-28Z" fill="#e9c48a"/><path d="M823 102q-12 20-3 25t-9 24" fill="none" stroke="#e9c48a"/>
+<g transform="translate(44,0)"><text y="49" font-family="sans-serif" font-size="16" letter-spacing="2" fill="#eac993">REGIONAL FESTIVAL AND BUSINESS INTELLIGENCE</text><text y="134" font-family="Georgia,serif" font-size="64" fill="#fff5dd">Sankranthi Pulse</text><text y="194" font-family="sans-serif" font-size="23" fill="#e0e9d9">Understanding the season beyond the celebration.</text></g></svg>
