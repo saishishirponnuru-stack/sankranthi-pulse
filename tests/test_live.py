@@ -1,6 +1,7 @@
 import csv
 import io
 import json
+from http import HTTPStatus
 from unittest.mock import patch
 
 import httpx
@@ -53,7 +54,12 @@ def test_transient_retry_checkpoint_and_resume(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize(
-    "code,category", [(401, "AUTHENTICATION"), (404, "MODEL_UNAVAILABLE"), (429, "RATE_LIMIT")]
+    "code,category",
+    [
+        (HTTPStatus.UNAUTHORIZED.value, "AUTHENTICATION"),
+        (HTTPStatus.NOT_FOUND.value, "MODEL_UNAVAILABLE"),
+        (HTTPStatus.TOO_MANY_REQUESTS.value, "RATE_LIMIT"),
+    ],
 )
 def test_wrapped_provider_error(code, category):
     root = ClientError(
@@ -76,7 +82,7 @@ def test_parser_and_transport_categories():
 
 def test_daily_limit_does_not_trigger_an_immediate_retry():
     error = ClientError(
-        429,
+        HTTPStatus.TOO_MANY_REQUESTS.value,
         {
             "error": {
                 "details": [{"violations": [{"quotaId": "RequestsPerDay"}]}, {"retryDelay": "3s"}]

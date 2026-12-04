@@ -1,6 +1,7 @@
 """Translate provider errors using typed causes, never exception messages."""
 
 import re
+from http import HTTPStatus
 
 import httpx
 from google.genai.errors import APIError
@@ -35,7 +36,7 @@ def diagnose(state: str, error: Exception) -> LiveFailure:
         )
         if any(item.get("reason") == "API_KEY_INVALID" for item in items):
             return LiveFailure(state, "AUTHENTICATION", "Google rejected the configured API key.")
-        if code == 429:
+        if code == HTTPStatus.TOO_MANY_REQUESTS.value:
             delay = 60.0
             daily = False
             for item in items:
@@ -48,7 +49,7 @@ def diagnose(state: str, error: Exception) -> LiveFailure:
             return LiveFailure(
                 state,
                 "RATE_LIMIT",
-                "Google returned HTTP 429. "
+                f"Google returned HTTP {HTTPStatus.TOO_MANY_REQUESTS.value}. "
                 + (
                     "Daily quota indicated; resume after quota renewal."
                     if daily
@@ -56,15 +57,19 @@ def diagnose(state: str, error: Exception) -> LiveFailure:
                 ),
                 None if daily else delay,
             )
-        if code in (401, 403):
+        if code in (HTTPStatus.UNAUTHORIZED.value, HTTPStatus.FORBIDDEN.value):
             return LiveFailure(state, "AUTHENTICATION", "Check API key and model permissions.")
-        if code == 404:
+        if code == HTTPStatus.NOT_FOUND.value:
             return LiveFailure(
                 state, "MODEL_UNAVAILABLE", "Check GEMINI_MODEL against your enabled models."
             )
-        if code in (408, 504):
+        if code in (HTTPStatus.REQUEST_TIMEOUT.value, HTTPStatus.GATEWAY_TIMEOUT.value):
             return LiveFailure(state, "TIMEOUT", "Provider request timed out.", 3)
-        if code in (500, 502, 503):
+        if code in (
+            HTTPStatus.INTERNAL_SERVER_ERROR.value,
+            HTTPStatus.BAD_GATEWAY.value,
+            HTTPStatus.SERVICE_UNAVAILABLE.value,
+        ):
             return LiveFailure(
                 state, "TEMPORARY_SERVICE", "Google service is temporarily unavailable.", 3
             )

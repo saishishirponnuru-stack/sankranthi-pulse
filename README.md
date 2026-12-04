@@ -92,7 +92,7 @@ flowchart LR
   A --> R[JSON, Markdown, CSV and manifest]
 ```
 
-The challenge's prompt automation is implemented as observable analytical stages: scope, dated evidence, signal assessment, classification, conditional outlook, preparation and validation. It does not request hidden reasoning. See the [provider implementation](pulse/provider.py) and [technical and evidence guide](docs/guide.md).
+The challenge's prompt automation is implemented as observable analytical stages: scope, dated evidence, signal assessment, classification, conditional outlook, preparation and validation. It does not request hidden reasoning. Find the actual [SYSTEM prompt](pulse/provider.py#L19), [LangChain/Gemini structured-output chain](pulse/provider.py#L100), [state and evidence checks](pulse/provider.py#L32), and [safe provider diagnostics](pulse/diagnostics.py). The [CLI](main.py) and [dashboard](dashboard.py) are the executable entry points; see the [technical and evidence guide](docs/guide.md).
 
 ### Explore the product
 
